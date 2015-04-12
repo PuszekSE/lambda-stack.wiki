@@ -6,5 +6,10 @@ Architektura ta ma jednak pewne wady. Dwa potoki przetwarzania powodują **rozro
 
 Wobec tego proponujemy rozwiązanie rozwijane przez **Health Market Science**. Tradycyjne podejście "RAD Stack" zakłada dobranie najlepszego narzędzia do każdej z warstw i stawianie osobnych frameworków dla każdej z warstw. W typowej topologii **Hadoop** pełni rolę siatki ochronnej - poprzez obliczenia wsadowe wyłapuje błędy w aktualnych danych i koryguje je. Zamiast tego HMS proponuje odwrócenie modelu lambda i delegację zadań warstwy wsadowej do warstwy przetwarzania czasu rzeczywistego, w tym wypadku do **Storma**.
 
+Wykorzystanie **Cassandry** umożliwi pracę w zbliżonym do SQL-a języku **CQL**. Różnice między nimi wynikają z nierelacyjnego charakteru bazy danych. Jest to rozwiązanie wygodne ze względu na istniejące frameworki integrujące CQL ze Stormem. [TODO wypisać ograniczenia]
+
 ![uproszczona architektura lambda](http://2.bp.blogspot.com/-eWN052iz9LE/VP3Z-xVrQdI/AAAAAAAAAgs/l3d6Q8wNLcs/s1600/delta_architecture.png)
 
+Topologia skupiona jest na stopniowym, przyrostowym uaktualnianiu stanu danych. [TODO opisać w jaki sposób ma pracować storm]
+
+![](http://3.bp.blogspot.com/-5UtDXig5XZY/VP3aZ9tyg1I/AAAAAAAAAg0/HgXdPp-antI/s1600/sequence_diagram.png)
