@@ -4,4 +4,6 @@
 
 Architektura ta ma jednak pewne wady. Dwa potoki przetwarzania powodują **rozrost topologii** co wiąże się ze zwiększeniem kosztów oraz trudnością realizacji architektury. Dodatkowo przetwarzanie wsadowe i strumieniowe wymagają odrębnego kodu. Powstały frameworki takie jak **Summingbird** czy **Lambdoop** umożliwiające wykorzystanie tego samego kodu zarówno w przetwarzaniu wsadowym jak i w przetwarzaniu czasu rzeczywistego, jest to dodatkowy narzut, który co prawda ułatwia utrzymanie kodu, ale powoduje dalszy rozrost topologii. Dodatkowo jest to w zasadzie technologia NoSQL co dodatkowo komplikuje pisanie kodu przetwarzającego dane.
 
-Wobec tego proponujemy
+Wobec tego proponujemy rozwiązanie rozwijane przez **Health Market Science**. Tradycyjne podejście "RAD Stack" zakłada dobranie najlepszego narzędzia do każdej z warstw i stawianie osobnych frameworków dla każdej z warstw. Zamiast tego HMS proponuje odwrócenie modelu lambda i delegację zadań warstwy wsadowej do warstwy przetwarzania czasu rzeczywistego. W typowej topologii **Hadoop** pełni rolę siatki ochronnej - poprzez obliczenia wsadowe wyłapuje błędy w aktualnych danych i koryguje je. Przekazując to zadanie 
+
+![uproszczona architektura lambda](http://2.bp.blogspot.com/-eWN052iz9LE/VP3Z-xVrQdI/AAAAAAAAAgs/l3d6Q8wNLcs/s1600/delta_architecture.png)
