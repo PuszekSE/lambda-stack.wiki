@@ -4,3 +4,5 @@
 * CQL pozwala jedynie na operator równości przy porównywaniu dat
 * uaktualnianie tabel może być dokonywane wyłącznie po kluczu głównym, wyrażenie `update table set field = value` jest w CQL niepoprawne
 * składnia dla AND nie dopuszcza nawiasów
+
+[Apache Cassandra webpage](http://cassandra.apache.org/)
