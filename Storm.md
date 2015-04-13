@@ -14,6 +14,16 @@ Pierwsza z nich - `CassandraBolt` - udostępnia konstruktor, który przyjmuje na
 
     IRichBolt cassandraBolt = new CassandraBolt("columnFamily", "rowKey");
 
+Powyższy kod spowoduje utworzenie obiektu, który zapisuje do `columnFamily` i będzie szukał/użyje pola o nazwie `rowKey` w obiektach `Tuple`, które otrzymuje jako klucz. Dla powyższego konstruktora, mając krotkę:
+
+    {rowKey: 12345, field1: "foo", field2: "bar}
+
+otrzymamy:
+
+    RowKey: 12345
+    => (column=field1, value=foo, timestamp=1321938505071001)
+    => (column=field2, value=bar, timestamp=1321938505072000)
+
 Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację która powinna zawierać następujące intrukcje:
 
     Map<String, Object> cassandraConfig = new HashMap<String, Object>();
