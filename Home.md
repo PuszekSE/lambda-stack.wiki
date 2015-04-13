@@ -1,3 +1,5 @@
+#Uproszczona architektura lambda
+
 **Architektura lambda** zajmuje się przetwarzaniem ogromnych ilości danych w taki sposób, aby wypośrodkować opóźnienie, przepustowość i tolerancje błędów. Opisuje system złożony z 3 warstw: **przetwarzania wsadowego, przetwarzania czasu rzeczywistego oraz warstwy obsługującej**, która odpowiada na zapytania.
 
 ![tradycyjna architektura lambda](http://1.bp.blogspot.com/-tTZ1X9VtyxQ/VP3ZomjsV6I/AAAAAAAAAgk/fzJyvBD2N8g/s1600/traditional_lambda.png)
