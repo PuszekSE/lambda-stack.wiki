@@ -27,7 +27,7 @@ otrzymamy:
     => (column=field1, value=foo, timestamp=1321938505071001)
     => (column=field2, value=bar, timestamp=1321938505072000)
 
-Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację która powinna zawierać następujące intrukcje:
+Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację, która winna zawierać następujące intrukcje:
 
     Map<String, Object> cassandraConfig = new HashMap<String, Object>();
     cassandraConfig.put(StormCassandraConstants.CASSANDRA_HOST, "localhost:9160");
