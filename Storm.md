@@ -11,6 +11,7 @@ Trzy kluczowe obiekty w tej realizacji to:
 - `TridentCassandraWriteFunction`
 
 Pierwsza z nich - `CassandraBolt` - udostępnia konstruktor, który przyjmuje nazwę rodziny kolumn oraz wartość klucza dla wiersza:
+
     IRichBolt cassandraBolt = new CassandraBolt("columnFamily", "rowKey");
 
 Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację która powinna zawierać następujące intrukcje:
