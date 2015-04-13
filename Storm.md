@@ -9,9 +9,12 @@ Trzy kluczowe obiekty w tej realizacji to:
 - `CassandraBolt`, 
 - `TridentCassandraLookupFunction`,
 - `TridentCassandraWriteFunction`
+
 Pierwsza z nich - `CassandraBolt` - udostępnia konstruktor, który przyjmuje nazwę rodziny kolumn oraz wartość klucza dla wiersza:
     IRichBolt cassandraBolt = new CassandraBolt("columnFamily", "rowKey");
+
 Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację która powinna zawierać następujące intrukcje:
+
     Map<String, Object> cassandraConfig = new HashMap<String, Object>();
     cassandraConfig.put(StormCassandraConstants.CASSANDRA_HOST, "localhost:9160");
     cassandraConfig.put(StormCassandraConstants.CASSANDRA_KEYSPACE, "testKeyspace");
