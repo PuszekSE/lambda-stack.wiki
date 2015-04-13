@@ -1,3 +1,6 @@
+#O technologii
+Apache Storm system służący do obliczeń czasu rzeczywistego. Z jego pomocą można w łatwy sposób przetwarzać duże strumienie danych. Nadrzędna zaletą technologii oprócz jej prostoty jest fakt, że może być używana z dowolnym językiem programowania.
+
 #Integracja Storma z Cassandrą
 
 ###Ogólnie
