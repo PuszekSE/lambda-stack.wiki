@@ -1,7 +1,7 @@
 #O technologii
 Apache Storm to system służący do obliczeń czasu rzeczywistego. Z jego pomocą można w łatwy sposób przetwarzać duże strumienie danych. Nadrzędna zaletą technologii oprócz jej prostoty jest fakt, że może być używana z dowolnym językiem programowania.
 
-Najważniejsze obiekty związane z tą technologią to:
+Najważniejsze pojęcia związane z tą technologią to:
 - `Spout` - gromadzi krotki z zewnątrz i wysyła je do przetworzenia oraz śledzi powodzenie takich operacji;
 - `Tuple` - zbiór danych przesyłanych w obrębie Storma;
 - `Bolt` - przetwarza krotki i opcjonalnie emituje więcej krotek;
