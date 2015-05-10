@@ -4,8 +4,9 @@
 Cassandra jako nierelacyjna baza danych odrzuca pewne charakterystyczne dla nich cechy (ACID, bazodanowe `schema` definiujące relacje, `join`'y łączące tabele itd.), zyskując na skalowalności, prostym API, nieskomplikowanej strukturze i wreszcie dobrej zdolności do przetwarzania ogromnych ilości danych w krótkim czasie.
 ### Architektura
 W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (`node`) są sobie równoważne. Współpracują one między sobą w obrębie klastra, wymieniając informacje każdej sekundy. Potencjalny klient może wysyłać żądania (zapisu/odczytu) do każdego węzła. Gdy podłączy się on do takiego węzła, węzeł ten służy jako koordynator dla tej żądanej operacji (służy jako proxy pomiędzy aplikacją klienta a węzłami, które posiadają pożądane przez użytkownika dane).
-#### Model danych
+### Model danych
 W Cassandrze każda tabela jest jednocześnie widokiem (każda tabela powinna samodzielnie reprezentować informacje potrzebne do udzielenia odpowiedzi na dane `query`).
+
 ![Cassandra Data Model](https://javamaster.files.wordpress.com/2010/03/cassandra_data_model.png)
 
 ## CQL
