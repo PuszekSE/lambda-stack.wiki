@@ -1,6 +1,15 @@
-##Cassandra i CQL
+[**Cassandra**](http://cassandra.apache.org/) to nierelacyjny silnik baz danych zaprojektowany do zarządzania dużą ilością informacji na wielu serwerach. Jego znamienną cechą jest posiadanie własnego języka zapytań **Cassandra Query Language (CQL)**, który jest pewną analogią do znanego SQLa. Mimo pozornych podobieństw łączących ją z relacyjną bazą danych wymaga zupełnie innego podejścia do modelowania struktury przechowywanych danych.
 
-[**Cassandra**](http://cassandra.apache.org/) to nierelacyjny silnik baz danych zaprojektowany do zarządzania dużą ilością danych na wielu serwerach. Posiada własny język zapytań **Cassandra Query Language (CQL)** zbliżony do SQL jednak o pewnych ograniczeniach wynikających z charakteru bazy danych:
+## Cassandra na tle relacyjnej bazy
+Cassandra jako nierelacyjna baza danych odrzuca pewne charakterystyczne dla nich cechy (ACID, bazodanowe `schema` definiujące relacje, `join`'y łączące tabele itd.), zyskując na skalowalności, prostym API, nieskomplikowanej strukturze i wreszcie dobrej zdolności do przetwarzania ogromnych ilości danych w krótkim czasie.
+### Architektura
+W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (`node`) są sobie równoważne. Współpracują one między sobą w obrębie klastra, wymieniając informacje każdej sekundy. Potencjalny klient może wysyłać żądania (zapisu/odczytu) do każdego węzła. Gdy podłączy się on do takiego węzła, węzeł ten służy jako koordynator dla tej żądanej operacji (służy jako proxy pomiędzy aplikacją klienta a węzłami, które posiadają pożądane przez użytkownika dane).
+#### Model danych
+W Cassandrze każda tabela jest jednocześnie widokiem (każda tabela powinna samodzielnie reprezentować informacje potrzebne do udzielenia odpowiedzi na dane `query`).
+![Cassandra Data Model](https://javamaster.files.wordpress.com/2010/03/cassandra_data_model.png)
+
+## CQL
+CQL jest specyficzną odmianą SQL'a, jednak o pewnych ograniczeniach wynikających z charakteru bazy danych:
 * warunek **WHERE** może być stosowany wyłącznie do kolumn, które są **indeksowane** lub są **kluczem głównym**
 * nie ma operatorów logicznych **OR** i **NOT**, posługiwać można się wyłącznie **AND**
 * CQL pozwala jedynie na operator równości przy porównywaniu dat
