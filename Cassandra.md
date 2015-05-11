@@ -48,6 +48,7 @@ W takim przypadku, `id` jest równocześnie kluczem podziału. Klucz w CQL, tak 
 
 W takim przypadku, pierwszy argument `id` to klucz podziału (może składać się z więcej niż jednej kolumny), pozostałe (`timestamp`) to klucze gromady. Wspomniane wcześniej sortowanie w oparciu o klucze gromady będzie się odbywać w kolejności przez nas podanej. Zatem jeśli tworzylibyśmy `PRIMARY KEY (id, timestamp, count)`, to tabela zostanie posortowana najpierw po znaczniku czasowym, dopiero później po liczniku.
 
+
 Inne ograniczenia CQLa to:
 * warunek WHERE może być stosowany wyłącznie do kolumn, które są indeksowane lub są kluczem głównym (z racji *key-value store*)
 * operacji INSERT oraz UPDATE nie poprzedza odczytanie wartości, zatem operacje te mogą adekwatnie zastąpić istniejący rekord/utworzyć nowy
