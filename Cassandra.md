@@ -49,9 +49,10 @@ W takim przypadku, pierwszy argument `id` to klucz podziału (może składać si
 
 Inne ograniczenia CQLa to:
 * warunek WHERE może być stosowany wyłącznie do kolumn, które są indeksowane lub są kluczem głównym (z racji *key-value store*)
+* operacji INSERT oraz UPDATE nie poprzedza odczytanie wartości, zatem operacje te mogą adekwatnie zastąpić istniejący rekord/utworzyć nowy
 * nie ma operatorów logicznych OR i NOT, posługiwać można się wyłącznie AND
 * CQL pozwala jedynie na operator równości przy porównywaniu dat
-* składnia dla AND nie dopuszcza nawiasów
+* można definiować TTL (Time To Live) dla wierszy
 
 ### Denormalizacja
 Cassandra jest modelem bazy danych, w którym zmieniają się tendencje w projektowaniu organizacji kontentu. O ile relacyjne bazy danych poprzez procesy normalizacji dążyły do redukcji powtarzających się informacji poprzez linkowanie, w miejscach ponownego użycia, do tych informacji, o tyle tu ma miejsce tendencja odwrotna. Wszystko wynika z prostego założenia - w tego typu zastosowaniach nie jest istotna użyta przestrzeń dyskowa (która nawet pod względem kosztu może być zaniedbana), ale czas potrzebny na obsłużenie żądania użytkownika. Korzystniej jest poświęcić duże ilości miejsca na dysku, zyskując przy tym szybszy czas odpowiedzi, ponieważ wszystkie potrzebne do jej udzielenia informacje znajdują się blisko siebie. Nazywa się to denormalizacją i objawia się ona w braku takich mechanizmów jak `join`'y (które wymuszałyby odpytywanie kilku różnych tabeli) `order by`, `group by` czy klucze obce. Klasycznym przykładem takiej techniki byłoby rozbicie tabeli `customers` i `purchases` na np. `purchases_by_year`, `purchases_by_year_month`, `purchases_by_customer`.
