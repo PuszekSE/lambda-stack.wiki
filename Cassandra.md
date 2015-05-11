@@ -7,14 +7,14 @@ W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (
 ### Model danych
 ![Cassandra Data Model](https://javamaster.files.wordpress.com/2010/03/cassandra_data_model.png)
 
-1. W Cassandrze podstawową jednostką służącą do przechowywania danych jest kolumna (`column`). Jest właściwie tym samym, czym kolumna w relacyjnej bazie danych. Składa się ona z nazwy, wartości oraz (mniej istotne) znacznika czasu.
+W Cassandrze podstawową jednostką służącą do przechowywania danych jest **kolumna** (`column`). Jest właściwie tym samym, czym kolumna w relacyjnej bazie danych. Składa się ona z nazwy, wartości oraz (mniej istotne) znacznika czasu.
 
     "name": "EmployeeID",
     "value": "01234",
     "timestamp": 123456789
 
 
-2. Bezpośrednio nad kolumną stoi rodzina kolumn (`column family`), która przypomina nieco tabele z relacyjnych baz danych, jednak w porównaniu do niej jest bardziej elastyczna. Jak nie trudno się domyślić, gromadzi w sobie kolumny. Ściślej jednak rzecz biorąc, jest krotką która gromadzi pary klucz-wartość (*key-value pair*) - agreguje wiersze (identyfikowane przez klucz), które agregują kolumny (które jako zbiór tworzą wartość). To co odróżnia ją od relacyjnego podejścia to możliwość posiadania różnej liczby kolumn przez jej wiersze (bo ponieważ, jak wspomnieliśmy, rodzina kolumn to zbiór wierszy, a nie definicja przechowywanych danych). Zatem przykładowa rodzina kolumn może wyglądać tak:
+Bezpośrednio nad kolumną stoi **rodzina kolumn** (`column family`), która przypomina nieco tabele z relacyjnych baz danych, jednak w porównaniu do niej jest bardziej elastyczna. Jak nie trudno się domyślić, gromadzi w sobie kolumny. Ściślej jednak rzecz biorąc, jest krotką która gromadzi pary klucz-wartość (*key-value pair*) - agreguje wiersze (identyfikowane przez klucz), które agregują kolumny (które jako zbiór tworzą wartość). To co odróżnia ją od relacyjnego podejścia to możliwość posiadania różnej liczby kolumn przez jej wiersze (bo ponieważ, jak wspomnieliśmy, rodzina kolumn to zbiór wierszy, a nie definicja przechowywanych danych). Zatem przykładowa rodzina kolumn może wyglądać tak:
 
     klucz | wartość
      12   | emailAddress:"cassandra@apache.org", age:20
@@ -23,7 +23,7 @@ W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (
 
 W Cassandrze każda rodzina kolumn jest jednocześnie widokiem (każda tabela powinna samodzielnie reprezentować informacje potrzebne do udzielenia odpowiedzi na dane zapytanie).
 
-3. `Keyspace` jest najbardziej zewnętrznym zbiorem, który można by porównać do `database` w relacyjnej bazie danych. Składa się więc z nazwy i właściwości.
+**`Keyspace`** jest najbardziej zewnętrznym zbiorem, który można by porównać do `database` w relacyjnej bazie danych. Składa się więc z nazwy i właściwości.
 
 ## CQL
 CQL jest specyficzną odmianą SQL'a, jednak o pewnych ograniczeniach wynikających z charakteru bazy danych:
