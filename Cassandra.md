@@ -5,9 +5,24 @@ Cassandra jako nierelacyjna baza danych odrzuca pewne charakterystyczne dla nich
 ### Architektura
 W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (`node`) są sobie równoważne. Współpracują one między sobą w obrębie klastra, wymieniając informacje każdej sekundy. Potencjalny klient może wysyłać żądania (zapisu/odczytu) do każdego węzła. Gdy podłączy się on do takiego węzła, węzeł ten służy jako koordynator dla tej żądanej operacji (służy jako proxy pomiędzy aplikacją klienta a węzłami, które posiadają pożądane przez użytkownika dane).
 ### Model danych
-W Cassandrze każda tabela jest jednocześnie widokiem (każda tabela powinna samodzielnie reprezentować informacje potrzebne do udzielenia odpowiedzi na dane `query`).
-
 ![Cassandra Data Model](https://javamaster.files.wordpress.com/2010/03/cassandra_data_model.png)
+
+W Cassandrze podstawową jednostką służącą do przechowywania danych jest kolumna (`column`). Składa się ona z nazwy, wartości oraz znacznika czasu.
+
+    "name": "EmployeeID",
+    "value": "01234",
+    "timestamp": 123456789
+
+Bezpośrednio nad nią stoi rodzina kolumn (`column family`), która przypomina nieco tabele z relacyjnych baz danych, jednak w porównaniu do niej jest bardziej elastyczna. Jak nie trudno się domyślić, gromadzi w sobie kolumny. Ściślej jednak rzecz biorąc, jest krotką która gromadzi pary klucz-wartość (`key-value pair`) - agreguje wiersze (identyfikowane przez klucz), które agregują kolumny (które jako zbiór tworzą wartość). To co odróżnia ją od relacyjnego podejścia to możliwość posiadania różnej liczby kolumn przez jej wiersze (bo ponieważ, jak wspomnieliśmy, rodzina kolumn to zbiór wierszy, a nie definicja przechowywanych danych). Zatem przykładowa rodzina kolumn może wyglądać tak:
+
+    klucz | wartość
+     12   | emailAddress:"cassandra@apache.org", age:20
+     13   | emailAddress:"terry.cho@apache.org", gender:"male"
+     14   | emailAddress:"cath@apache.org", age:20, gender:"female", address:"Seoul"
+
+
+
+W Cassandrze każda tabela jest jednocześnie widokiem (każda tabela powinna samodzielnie reprezentować informacje potrzebne do udzielenia odpowiedzi na dane `query`).
 
 ## CQL
 CQL jest specyficzną odmianą SQL'a, jednak o pewnych ograniczeniach wynikających z charakteru bazy danych:
