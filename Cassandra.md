@@ -26,11 +26,31 @@ W Cassandrze każda rodzina kolumn jest jednocześnie widokiem (każda tabela po
 **`Keyspace`** jest najbardziej zewnętrznym zbiorem, który można by porównać do `database` w relacyjnej bazie danych. Składa się więc z nazwy i właściwości.
 
 ### CQL
-CQL jest specyficzną odmianą SQL'a, jednak o pewnych ograniczeniach wynikających z charakteru bazy danych:
-* warunek **WHERE** może być stosowany wyłącznie do kolumn, które są **indeksowane** lub są **kluczem głównym**
-* nie ma operatorów logicznych **OR** i **NOT**, posługiwać można się wyłącznie **AND**
+CQL jest specyficzną odmianą SQL'a, jednak o pewnych ograniczeniach wynikających z charakteru bazy danych. Jedno z najważniejszych tyczy się kluczy głównych. 
+Jak wiadomo, klucz główny to ogólne podejście służące do jednoznacznego wyznaczenia danych z tabeli. Z kluczem w CQLu wiążą się dwa pojęcia - klucz podziału (`partition key`) oraz klucz gromady (`clustering key`). Pierwszy odpowiedzialny jest za rozproszenie danych z tabeli pomiędzy węzły, drugi zaś określa sortowanie w obrębie podziału. 
+Klucz w Cassandrze, podobnie jak w relacyjnej bazie, może być prosty:
+
+    CREATE TABLE logs (
+      id int PRIMARY KEY,
+      date timestamp,
+      data text      
+    );
+
+W takim przypadku, `id` jest równocześnie kluczem podziału. Klucz w CQL, tak jak w SQLu, może być też złożony:
+
+    CREATE TABLE logs (
+      id int,
+      date timestamp,
+      data text,
+      PRIMARY KEY (id, timestamp)
+    );
+
+W takim przypadku, pierwszy argument `id` to klucz podziału (może składać się z więcej niż jednej kolumny), pozostałe (`timestamp`) to klucze gromady. Wspomniane wcześniej sortowanie w oparciu o klucze gromady będzie się odbywać w kolejności przez nas podanej. Zatem jeśli tworzylibyśmy `PRIMARY KEY (id, timestamp, count)`, to tabela zostanie posortowana najpierw po znaczniku czasowym, dopiero później po liczniku.
+
+Inne ograniczenia CQLa to:
+* warunek WHERE może być stosowany wyłącznie do kolumn, które są indeksowane lub są kluczem głównym (z racji *key-value store*)
+* nie ma operatorów logicznych OR i NOT, posługiwać można się wyłącznie AND
 * CQL pozwala jedynie na operator równości przy porównywaniu dat
-* uaktualnianie tabel może być dokonywane wyłącznie po kluczu głównym, wyrażenie `update table set field = value` jest w CQL niepoprawne
 * składnia dla AND nie dopuszcza nawiasów
 
 ### Denormalizacja
