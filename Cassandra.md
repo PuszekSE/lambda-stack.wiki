@@ -1,7 +1,7 @@
 [**Cassandra**](http://cassandra.apache.org/) to nierelacyjny silnik baz danych zaprojektowany do zarządzania dużą ilością informacji na wielu serwerach. Jego znamienną cechą jest posiadanie własnego języka zapytań **Cassandra Query Language (CQL)**, który jest pewną analogią do znanego SQLa. Mimo pozornych podobieństw łączących ją z relacyjną bazą danych wymaga zupełnie innego podejścia do modelowania struktury przechowywanych danych.
 
 # Cassandra na tle relacyjnej bazy
-Cassandra jako nierelacyjna baza danych odrzuca pewne charakterystyczne dla nich cechy (ACID, bazodanowe `schema` definiujące relacje, `join`'y łączące tabele itd.), zyskując na skalowalności, prostym API, nieskomplikowanej strukturze i wreszcie dobrej zdolności do przetwarzania ogromnych ilości danych w krótkim czasie.
+Cassandra jako nierelacyjna baza danych odrzuca pewne charakterystyczne dla nich cechy (ACID, schema, join'y itd.), zyskując na skalowalności, prostym API, nieskomplikowanej strukturze i wreszcie dobrej zdolności do przetwarzania ogromnych ilości danych w krótkim czasie.
 ### Architektura
 W Cassandrze nie istnieje jako taka hierarchiczna struktura, wszystkie węzły (`node`) są sobie równoważne. Współpracują one między sobą w obrębie klastra, wymieniając informacje każdej sekundy. Potencjalny klient może wysyłać żądania (zapisu/odczytu) do każdego węzła. Gdy podłączy się on do takiego węzła, węzeł ten służy jako koordynator dla tej żądanej operacji (służy jako proxy pomiędzy aplikacją klienta a węzłami, które posiadają pożądane przez użytkownika dane).
 ### Model danych
