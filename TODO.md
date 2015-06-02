@@ -3,3 +3,4 @@
 3. Rozpiska podziału odpowiedzialności
 4. Minutki
 5. Dowiedzieć się co jeszcze (jako kapitan)
+6. Testy integracyjne - ile czasu schodzi od odczytu do zapisu danych; maksymalna przepustowość strumienia; wydajność Storma, ile odrzuconych zapytań. Do wszystkich potrzebne są scenariusze.
