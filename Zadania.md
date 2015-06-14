@@ -1,7 +1,6 @@
-KN - kapitan:
+KN:
 
 Kapitan drużyny, w tym:
-
 - maile do prowadzącego i inne
 - organizacja zespołowych meeting’ów
 - notatki ze spotkań
@@ -14,16 +13,13 @@ Definiowanie i projektowanie celów projektowych
 Architektura bazy danych (testowanie możliwych podejść do obsługi danych i ich reprezentacji)
 
 Konfiguracja Cassandry, w tym:
--obsługa zdalnego połączenia (przy zachowaniu możliwości połączenia lokalnego)
+- obsługa zdalnego połączenia (przy zachowaniu możliwości połączenia lokalnego)
 Aplikacja kliencka
 
 Integracja z modułem Storma:
-
--ustalanie komunikacji, a w konsekwencji utworzenie styku między modułami na bazie RMI
-
--definiowanie oczekiwanych formatów i obsługa błędów
-
--testowanie różnorakich podejść
+- ustalanie komunikacji, a w konsekwencji utworzenie styku między modułami na bazie RMI
+- definiowanie oczekiwanych formatów i obsługa błędów
+- testowanie różnorakich podejść
 
 Integracja, testowanie, i naprawianie błędów całości architektury w każdej iteracji projektu
 
@@ -48,16 +44,12 @@ Rozwijanie wiki projektu
 Prototypowanie integracji Storma z Kafką i Cassandrą oraz późniejsza implementacja tej funkcjonalności
 
 Implementacja dynamicznego tworzenia topologii, w tym:
-
--możliwość rozgałęziania strumienia przetwarzania - konieczna przy więcej niż jednym zapytaniu na topologię
-
--implementacja odpowiednich operacji na strumieniu danych odwzorowujących SQL
+- możliwość rozgałęziania strumienia przetwarzania - konieczna przy więcej niż jednym zapytaniu na topologię
+- implementacja odpowiednich operacji na strumieniu danych odwzorowujących SQL
 
 Implementacja parsowania prostej wersji języka SQL, w tym:
-
--rozwiązanie problemu funkcji oszacowującej wartość wyrażenia logicznego podanego jako string - część WHERE -zapytania
-
--modyfikacja list parametrów kolejnych operacji na strumieniu przetwarzania na podstawie zapytania
+- rozwiązanie problemu funkcji oszacowującej wartość wyrażenia logicznego podanego jako string - część WHERE -zapytania
+- modyfikacja list parametrów kolejnych operacji na strumieniu przetwarzania na podstawie zapytania
 
 Implementacja funkcji agregujących dostosowanych do wykorzystanej technologii oraz sposobu dostarczenia danych przez element dropwizard architektury
 
