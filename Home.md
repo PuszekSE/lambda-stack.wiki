@@ -8,10 +8,10 @@ Architektura ta ma jednak pewne wady. Dwa potoki przetwarzania powodują **rozro
 
 Wobec tego proponujemy rozwiązanie rozwijane przez **[Health Market Science](http://brianoneill.blogspot.com/2015/03/delta-architectures-unifying-lambda.html)**. Tradycyjne podejście "RAD Stack" zakłada dobranie najlepszego narzędzia do każdej z warstw i stawianie osobnych frameworków dla każdej z warstw. W typowej topologii **Hadoop** pełni rolę siatki ochronnej - poprzez obliczenia wsadowe wyłapuje błędy w aktualnych danych i koryguje je. Zamiast tego HMS proponuje odwrócenie modelu lambda i delegację zadań warstwy wsadowej do warstwy przetwarzania czasu rzeczywistego, w tym wypadku do **[Storma](https://github.com/PuszekSE/lambda-stack/wiki/Storm)**.
 
-Wykorzystanie **[Cassandry](https://github.com/PuszekSE/lambda-stack/wiki/Cassandra,-CQL)** umożliwi pracę w zbliżonym do SQL-a języku **[CQL](https://github.com/PuszekSE/lambda-stack/wiki/Cassandra,-CQL)**. Różnice między nimi wynikają z nierelacyjnego charakteru bazy danych. Jest to rozwiązanie wygodne ze względu na istniejące frameworki integrujące CQL ze Stormem.
+Wykorzystując **[Cassandrę](https://github.com/PuszekSE/lambda-stack/wiki/Cassandra,-CQL)** jako bank danych, mamy możliwoć skorzystania z **[CQL](https://github.com/PuszekSE/lambda-stack/wiki/Cassandra,-CQL)** jako wygodnego w implementacji sposobu zapisu danych wynikowych Storma. CQL jest w dużej mierze uproszczonym SQL. Jego ograniczenia wynikają z nierelacyjnego charakteru bazy danych. Jest to rozwiązanie korzystne ze względu na istniejące frameworki integrujące CQL ze Stormem.
 
 ![uproszczona architektura lambda](http://2.bp.blogspot.com/-eWN052iz9LE/VP3Z-xVrQdI/AAAAAAAAAgs/l3d6Q8wNLcs/s1600/delta_architecture.png)
 
-Topologia skupiona jest na stopniowym, przyrostowym uaktualnianiu stanu danych. [TODO opisać w jaki sposób ma pracować storm]
+Topologia skupiona jest na stopniowym, przyrostowym uaktualnianiu stanu danych. Pluginy do Dropwizarda tworzą strumień danych podawany do systemu kolejkowego Kafka. Topologię działające na klastrze Storm są odpowiednio skonfigurowane, aby odczytywać dane strumieniowane z Kafki. Podczas wykonywania obliczeń na przychodzących danych Storm może przechowywać aktualny stan obliczeń w pamięci, lub korzystać do tego celu z Cassandry. Wyniki obliczeń zapisywane są w Cassandrze.
 
 ![](http://3.bp.blogspot.com/-5UtDXig5XZY/VP3aZ9tyg1I/AAAAAAAAAg0/HgXdPp-antI/s1600/sequence_diagram.png)
