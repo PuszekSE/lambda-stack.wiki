@@ -18,7 +18,7 @@ Stream tridentStream.each(new Fields(new StockFieldsDescriptor().getAllFields())
 ...
 tridentStream.each(new Fields(getFields(where)), new WhereFilter(where));
 ```
-projekcja pól wejściowej krotki tridentTuple na inne zadane:
+projekcja pól wejściowej krotki `TridentTuple` na inne zadane:
 ```java
 tridentStream = tridentStream.project(new Fields(new StockFieldsDescriptor().getAllFields()));
 ```
@@ -55,7 +55,7 @@ statement.value("col1", tuple.getValueByField("col_1"));
 statement.value("col2", tuple.getValueByField("col_2"));
 ```
 
-Powyższy kod spowoduje utworzenie zapytanie, które zapisuje do tabeli `table` w przestrzeni `keyspace` rekord o podanych polach. Dla krotki tridentTuple: 
+Powyższy kod spowoduje utworzenie zapytanie, które zapisuje do tabeli `table` w przestrzeni `keyspace` rekord o podanych polach. Dla krotki `TridentTuple`: 
 ```
 {row_key: 12345, col_1: "foo", col_2: "bar}
 ```
