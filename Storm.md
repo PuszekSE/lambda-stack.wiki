@@ -8,14 +8,32 @@ Najważniejsze pojęcia związane z tą technologią to:
 - `Stream` - kluczowa abstrakcja Storma; jest to sekwencja krotek, które są przetwarzane i tworzone równolegle.
 - `Trident` - wysokopoziomowa abstrakcja warstwy Boltów, ułatwia tworzenie topologii
 
-#Tworzenie topologii z wykorzystaniem Trident
+#Tworzenie topologii
 
+###Wykorzystanie Trident
+`Trident` pozwala na intuicyjną konfigurację topologii w postaci strumienia przetwarzania. Tworzymy obiekt `storm.trident.Stream`, a następnie na nim możemy rejestrować w odpowiedniej kolejności funkcje takie jak:
+przetwarzanie zadaną metodą, np. debugowanie:
+```java
+Stream tridentStream.each(new Fields(new StockFieldsDescriptor().getAllFields()), new Debug());
+...
+tridentStream.each(new Fields(getFields(where)), new WhereFilter(where));
+```
+projekcja pól wejściowej krotki tridentTuple na inne zadane:
+```java
+tridentStream = tridentStream.project(new Fields(new StockFieldsDescriptor().getAllFields()));
+```
+grupowanie danych wejściowych po odpowiednim polu:
+```java
+tridentStream.groupBy(new Fields(groupBy));
+```
+oraz agregacja pogrupowanych danych i ich zapis (szerzej przedstawione w dalszej części dokumentu).
 
+Dzięki temu nie implementujemy całych Boltów z pełną logiką przepływu danych, a jedynie odpowiednie klasy definiujące operacje przeprowadzane na strumieniu.
 
 #Integracja Storma z Cassandrą
 
 ###Ogólnie
-Storma można zintegrować z Cassandrą implementując klasę `CqlRowMapper`, która tworzyć będzie zapytania CQL do Cassandry wstawiające lub wybierające z bazy potrzebne rekordy. Wewnątrz metod map() i receive() korzystamy z obiektów pomocniczych QueryBuilder do konstruowania zapytań. Agregacją wyników i wywołaniem w odpowiednim momencie metod tej klasy zajmą się funkcje serializujące pakietu Trident - persistentAggregate i partitionPersist (odpowiednio dla strumienia pogrupowanego i nie):
+Storma można zintegrować z Cassandrą implementując klasę `CqlRowMapper`, która tworzyć będzie zapytania `CQL` do Cassandry wstawiające lub wybierające z bazy potrzebne rekordy. Wewnątrz metod `map()` i `receive()` korzystamy z obiektów pomocniczych `QueryBuilder` do konstruowania zapytań. Agregacją wyników i wywołaniem w odpowiednim momencie metod tej klasy zajmą się funkcje serializujące pakietu `Trident` - `persistentAggregate` i `partitionPersist` (odpowiednio dla strumienia pogrupowanego i nie):
 
 `SqlMapper.java`
 ```java
