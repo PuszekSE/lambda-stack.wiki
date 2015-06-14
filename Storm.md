@@ -47,24 +47,23 @@ groupedStream.persistentAggregate(CassandraCqlMapState.opaque(
 ###Realizacja
 Istnieją różne realizacje połączeń między Stormem a Cassandrą. Wiodące rozwiązania to [DataStax] (http://www.datastax.com/) oraz [projekt](https://github.com/hmsonline/storm-cassandra) wspominanej już grupy Health Market Science.
 My (przynajmniej do stwierdzenia, że trzeba spróbować czegoś innego) decydujemy się na wykorzystanie sposobu integracji Health Market Science. 
-Trzy kluczowe obiekty w tej realizacji to:
-- `CassandraBolt`, 
-- `TridentCassandraLookupFunction`,
-- `TridentCassandraWriteFunction`
 
-Pierwsza z nich - `CassandraBolt` - udostępnia konstruktor, który przyjmuje nazwę rodziny kolumn oraz wartość klucza dla wiersza:
-
-    IRichBolt cassandraBolt = new CassandraBolt("columnFamily", "rowKey");
-
-Powyższy kod spowoduje utworzenie obiektu, który zapisuje do `columnFamily` i będzie szukał/użyje pola o nazwie `rowKey` w obiektach `Tuple`, które otrzymuje jako klucz. Dla powyższego konstruktora, mając krotkę:
+```java
+Insert statement = QueryBuilder.insertInto(keyspace, table);
+statement.value("rowKey", tuple.getValueByField("row_key"));
+statement.value("col1", tuple.getValueByField("col_1"));
+statement.value("col2", tuple.getValueByField("col_2"));
 ```
-    {rowKey: 12345, field1: "foo", field2: "bar}
+
+Powyższy kod spowoduje utworzenie zapytanie, które zapisuje do tabeli `table` w przestrzeni `keyspace` rekord o podanych polach. Dla krotki tridentTuple: 
+```
+{row_key: 12345, col_1: "foo", col_2: "bar}
 ```
 otrzymamy:
 ```
-    RowKey: 12345
-    => (column=field1, value=foo, timestamp=1321938505071001)
-    => (column=field2, value=bar, timestamp=1321938505072000)
+RowKey: 12345
+=> (column=col_1, value=foo, timestamp=1321938505071001)
+=> (column=col_2, value=bar, timestamp=1321938505072000)
 ```
 Zanim jednak utworzymy krotki, powinniśmy przeprowadzić podstawową inicjalizację połączeni z Cassandrą, która winna zawierać następującą intrukcje:
 ```java
