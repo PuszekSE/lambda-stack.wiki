@@ -1,4 +1,5 @@
 KN - kapitan:
+
 Kapitan drużyny, w tym:
 -maile do prowadzącego i inne
 -organizacja zespołowych meeting’ów
@@ -19,9 +20,8 @@ Rozwijanie wiki projektu
 Próba zaadresowania problemu C10k
 Tworzenie dokumentacji
 
-
-
 ML:
+
 Wstępne ustalenia dotyczące architektury i analiza potencjalnych rozwiązań
 Opracowanie możliwości wykorzystania technologii firmy Health Market Science i ich koncepcji uproszczonego Lambda Stack na potrzeby projektu
 Konfiguracja Zookeepera, Kafki i Storma umożliwiająca ich współpracę
@@ -39,6 +39,7 @@ Implementacja serwera RMI do zdalnego składania topologii jak również wariant
 Integracja, testowanie i naprawianie błędów całości architektury w każdej iteracji projektu
 
 MC:
+
 wstępne ustalenia dotyczące architektury i analiza potencjalnych rozwiązań,
 sprawdzenie możliwości wykorzystania Cassandry jako bazy danych w projekcie, pod kątem zapytań w postaci SQL,
 badania dotyczące potencjalnych źródeł danych strumieniowych, w szczególności darmowych strumieni dla danych pogodowych, bądź rynkowych kursów akcji,
