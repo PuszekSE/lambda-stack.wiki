@@ -30,6 +30,30 @@ oraz agregacja pogrupowanych danych i ich zapis (szerzej przedstawione w dalszej
 
 Dzięki temu nie implementujemy całych Boltów z pełną logiką przepływu danych, a jedynie odpowiednie klasy definiujące operacje przeprowadzane na strumieniu.
 
+#Integracja Storma z Kafką
+Do integracji Storma z systemem kolejkowym `Apache Kafka` wykorzystujemy klasę `OpaqueTridentKafkaSpout`. Konieczne jest podanie adresu hosta `Zookeepera` oraz nazwy tematu, z którego będziemy odczytywać dane.
+
+`KafkaStormTopology.java`
+```java
+ZkHosts zkHosts = new ZkHosts(zkHost);
+TridentKafkaConfig spoutConfig = new TridentKafkaConfig(zkHosts, topicName);
+...
+```
+Następnie definiujemy, że dane w systemie kolejkowym przesyłane są w formie tekstowej i w taki też sposób mają być odbierane:
+```
+...
+spoutConfig.scheme = new SchemeAsMultiScheme(new StringScheme());
+OpaqueTridentKafkaSpout kafkaSpout = new OpaqueTridentKafkaSpout(spoutConfig);
+...
+```
+Ostatecznie tworzymy strumień `storm.trident.Stream` czytający ze zdefiniowanego przez nas `KafkaSpouta` i rejestrujemy na nim funkcję deserializującą dane i przekształcającą je z formy tekstowej w krotkę `TridentTuple`:
+```
+...
+log.info("Subskrypcja na strumień danych z kafki");
+Stream tridentStream = topology.newStream(kafkaSpoutName, kafkaSpout);
+tridentStream = tridentStream.each(new Fields("str"), new DeserializationFunction(), new Fields(new StockFieldsDescriptor().getAllFields()));
+```
+
 #Integracja Storma z Cassandrą
 
 ###Ogólnie
