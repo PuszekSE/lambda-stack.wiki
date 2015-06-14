@@ -2,10 +2,10 @@ KN - kapitan:
 
 Kapitan drużyny, w tym:
 
--maile do prowadzącego i inne
--organizacja zespołowych meeting’ów
--notatki ze spotkań
--koordynacja prac
+- maile do prowadzącego i inne
+- organizacja zespołowych meeting’ów
+- notatki ze spotkań
+- koordynacja prac
 
 Wstępne ustalenia dotyczące architektury i analiza potencjalnych rozwiązań
 
