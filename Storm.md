@@ -6,11 +6,20 @@ Najważniejsze pojęcia związane z tą technologią to:
 - `Tuple` - zbiór danych przesyłanych w obrębie Storma;
 - `Bolt` - przetwarza krotki i opcjonalnie emituje więcej krotek;
 - `Stream` - kluczowa abstrakcja Storma; jest to sekwencja krotek, które są przetwarzane i tworzone równolegle.
+- `Trident` - wysokopoziomowa abstrakcja warstwy Boltów, ułatwia tworzenie topologii
 
 #Integracja Storma z Cassandrą
 
 ###Ogólnie
-Storma można zintegrować z Cassandrą implementując Stormowy obiekt `Bolt`, który tworzyć będzie krotki (`Tuple`) dla Cassandry. Należy w tym celu podać klasy, które pozwolą ustalić rodzinę kolumny, klucz wiersza i nazwę/wartości z kolumny, a obiekt ten już rozwiąże za nas problem zapisu danych do klastra.
+Storma można zintegrować z Cassandrą implementując klasę `CqlRowMapper`, która tworzyć będzie zapytania CQL do Cassandry wstawiające lub wybierające z bazy potrzebne rekordy. Wewnątrz metod map() i receive() korzystamy z obiektów pomocniczych QueryBuilder do konstruowania zapytań. Agregacją wyników i wywołaniem w odpowiednim momencie metod tej klasy zajmą się funkcje serializujące pakietu Trident - persistentAggregate i partitionPersist (odpowiednio dla strumienia pogrupowanego i nie):
+```java
+splitStream.partitionPersist(new CassandraCqlStateFactory(ConsistencyLevel.ONE), fields, 
+		        		new CassandraCqlStateUpdater(new CassandraUpdater(keySpaceName, tableName, id)));
+
+groupedStream.persistentAggregate(CassandraCqlMapState.opaque(
+				new CassandraUpdater(keySpaceName, tableName, id)), 
+				fields,	aggregator, aggregateField);
+```
 
 ###Realizacja
 Istnieją różne realizacje połączeń między Stormem a Cassandrą. Wiodące rozwiązania to [DataStax] (http://www.datastax.com/) oraz [projekt](https://github.com/hmsonline/storm-cassandra) wspominanej już grupy Health Market Science.
